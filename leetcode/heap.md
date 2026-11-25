@@ -67,9 +67,9 @@ LeetCode 高频堆题
 973	最接近原点的 K 个点	大小为 K 的大顶堆
 
 
-```java
+###                 leetecode 215 数组中的第 K 个最大元素
 
-// leetecode 215 数组中的第 K 个最大元素
+```java
 // 时间复杂度：\(O(n\log k)\)，空间复杂度：\(O(k)\)。
 public int findKthLargest(int[] nums, int k) {
     // 维持一个只有 K 个元素的小顶堆，堆顶就是第 K 大的元素。
@@ -85,9 +85,12 @@ public int findKthLargest(int[] nums, int k) {
 
     return heap.peek();
 }
+```
+### leetecode 347 前 K 个高频元素
 
-// leetecode 347 前 K 个高频元素
-// 给定一个无差别的整数数组 nums 和一个整数 k，返回频率前 k 高的元素及其对应的频率，结果按频率降序排列。
+给定一个无差别的整数数组 nums 和一个整数 k，返回频率前 k 高的元素及其对应的频率，结果按频率降序排列。
+
+```
 import java.util.*;
 
 public List<int[]> getTopKFrequent(int[] nums, int k) {

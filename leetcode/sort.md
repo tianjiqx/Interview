@@ -253,3 +253,45 @@ void merge(int[] nums, int[] mergedNums, int left, int mid, int right) {
 - [归并排序笔记](https://wiesen.github.io/post/%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F%E7%AC%94%E8%AE%B0/)
 
 
+### leetcode 215. 数组中的第K个最大元素
+
+给定整数数组 nums 和整数 k，返回数组中第 k 个最大的元素。
+
+nums = [3, 2, 1, 5, 6, 4]
+k = 2
+
+排序后（降序）：
+[6, 5, 4, 3, 2, 1]
+    ↑
+  第2大
+
+输出：5
+
+- 排序：O(n log n)，最容易实现。
+- 小顶堆（优先队列）：O(n log k)，适合维护前 K 大元素。
+- 快速选择（Quickselect）：平均 O(n)，本题重点掌握的算法。
+
+```
+// 方法1：小顶堆
+import java.util.PriorityQueue;
+
+class Solution {
+    public int findKthLargest(int[] nums, int k) {
+        PriorityQueue<Integer> heap = new PriorityQueue<>();
+
+        for (int num : nums) {
+            heap.offer(num);
+
+            // 保持堆大小不超过 k
+            if (heap.size() > k) {
+                heap.poll();
+            }
+        }
+
+        // 堆顶就是第 k 大元素
+        return heap.peek();
+    }
+}
+
+
+```
