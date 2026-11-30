@@ -280,6 +280,8 @@ sort(v5.begin(), v5.end());
 
 ### leetcode 215 无序数组，第k大的元素
 
+**难度：中等**
+
 ```C++
 /*
 给定整数数组 nums 和整数 k，请返回数组中第 k 个最大的元素。
@@ -292,6 +294,7 @@ sort(v5.begin(), v5.end());
 -104 <= nums[i] <= 104
 
 坑：逆序，递减的第k个值
+寻找第 K 大元素，可以转换成寻找升序排列后下标为 n-k 的元素。
 
 方法：
 1. 先排序，在求第k位； 复杂度O(NlogN)
@@ -361,6 +364,11 @@ class Solution {
             ];
 
             // 2. 三路分区
+            /*
+            [left, lt - 1]：小于 pivot。
+            [lt, gt]：等于 pivot。
+            [gt + 1, right]：大于 pivot。
+            */
             int lt = left;
             int i = left;
             int gt = right;
@@ -584,6 +592,69 @@ public class Solution {
 
 ```
 
+Java 版本写法：
+```java
+
+class Solution {
+    public double findMedianSortedArrays(int[] nums1, int[] nums2) {
+        // 始终在较短的数组上进行二分查找
+        if (nums1.length > nums2.length) {
+            return findMedianSortedArrays(nums2, nums1);
+        }
+
+        int m = nums1.length;
+        int n = nums2.length;
+
+        // 左半部分需要包含的元素总数
+        int half = (m + n + 1) / 2;
+
+        // 二分查找的是分割位置，而不是元素下标
+        int l = 0, h = m;
+
+        while (l <= h) {
+            int i = l + (h - l) / 2;
+            int j = half - i;
+
+            // nums1 分割线左右的元素
+            int left1 = i == 0 
+                    ? Integer.MIN_VALUE : nums1[i - 1];
+
+            int right1 = i == m 
+                    ? Integer.MAX_VALUE : nums1[i];
+
+            // nums2 分割线左右的元素
+            int left2 = j == 0 
+                    ? Integer.MIN_VALUE : nums2[j - 1];
+
+            int right2 = j == n 
+                    ? Integer.MAX_VALUE : nums2[j];
+
+            if (left1 > right2) {
+                // i 太大，分割线左移
+                h = i - 1;
+
+            } else if (left2 > right1) {
+                // i 太小，分割线右移
+                l = i + 1;
+
+            } else {
+                // 找到正确的分割位置
+                int maxLeft = Math.max(left1, left2);
+                int minRight = Math.min(right1, right2);
+
+                if ((m + n) % 2 == 1) {
+                    return maxLeft;
+                }
+
+                return ((double) maxLeft + minRight) / 2.0;
+            }
+        }
+
+        throw new IllegalArgumentException("Invalid input");
+    }
+}
+
+```
 
 
 

@@ -255,6 +255,8 @@ void merge(int[] nums, int[] mergedNums, int left, int mid, int right) {
 
 ### leetcode 215. 数组中的第K个最大元素
 
+**难度：中等**
+
 给定整数数组 nums 和整数 k，返回数组中第 k 个最大的元素。
 
 nums = [3, 2, 1, 5, 6, 4]

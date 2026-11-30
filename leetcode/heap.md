@@ -69,6 +69,8 @@ LeetCode 高频堆题
 
 ###                 leetecode 215 数组中的第 K 个最大元素
 
+**难度：中等**
+
 ```java
 // 时间复杂度：\(O(n\log k)\)，空间复杂度：\(O(k)\)。
 public int findKthLargest(int[] nums, int k) {
@@ -87,6 +89,8 @@ public int findKthLargest(int[] nums, int k) {
 }
 ```
 ### leetecode 347 前 K 个高频元素
+
+**难度：中等**
 
 给定一个无差别的整数数组 nums 和一个整数 k，返回频率前 k 高的元素及其对应的频率，结果按频率降序排列。
 
